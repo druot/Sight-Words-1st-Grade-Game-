@@ -1,0 +1,493 @@
+:root {
+  color-scheme: light;
+  --ink: #17212b;
+  --muted: #5a6978;
+  --paper: #fffdf7;
+  --panel: #eef6f2;
+  --green: #1f8a70;
+  --green-dark: #116150;
+  --blue: #3376b8;
+  --yellow: #ffd166;
+  --pink: #ef6f6c;
+  --line: rgba(23, 33, 43, 0.13);
+  --shadow: 0 18px 38px rgba(25, 44, 58, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.78)),
+    linear-gradient(135deg, #d9f1ff 0%, #fff4c2 42%, #dff5de 100%);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-shell {
+  width: min(1180px, calc(100vw - 32px));
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 18px 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.game-board,
+.teacher-panel {
+  border: 2px solid var(--line);
+  background: rgba(255, 253, 247, 0.9);
+  box-shadow: var(--shadow);
+}
+
+.game-board {
+  border-radius: 8px;
+  padding: clamp(18px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.top-bar,
+.progress-row,
+.feedback-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.eyebrow,
+.target-label,
+.stat-label,
+.note {
+  color: var(--muted);
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  max-width: 720px;
+  font-size: clamp(2rem, 3.3vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+h2 {
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+.icon-button,
+.primary-button,
+.secondary-button,
+.set-button,
+.answer-button {
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+
+.icon-button {
+  min-width: 100px;
+  min-height: 60px;
+  padding: 0 18px;
+  background: var(--blue);
+  color: white;
+  font-weight: 800;
+  box-shadow: 0 8px 0 #22517e;
+}
+
+.icon-button:active,
+.primary-button:active,
+.secondary-button:active,
+.set-button:active,
+.answer-button:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.progress-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.stat {
+  min-height: 68px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 16px;
+  background: #ffffff;
+}
+
+.stat span,
+.stat strong {
+  display: block;
+}
+
+.stat strong span {
+  display: inline;
+}
+
+.stat strong {
+  font-size: 1.75rem;
+}
+
+.challenge-area {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.82fr) minmax(260px, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.scene,
+.target-card {
+  min-height: 196px;
+  border-radius: 8px;
+  border: 2px solid var(--line);
+  position: relative;
+  overflow: hidden;
+}
+
+.scene {
+  background: linear-gradient(#9fdbff 0 55%, #7ed287 55% 100%);
+}
+
+.sun {
+  position: absolute;
+  top: 22px;
+  right: 28px;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 14px rgba(255, 209, 102, 0.28);
+}
+
+.path {
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  width: 210px;
+  height: 150px;
+  border-radius: 50% 50% 0 0;
+  background: #f7d48d;
+  transform: translateX(-50%);
+}
+
+.reader {
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  width: 150px;
+  height: 150px;
+  transform: translateX(-50%);
+}
+
+.reader-head {
+  position: absolute;
+  top: 0;
+  left: 48px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #8f5b3e;
+}
+
+.reader-body {
+  position: absolute;
+  top: 50px;
+  left: 34px;
+  width: 82px;
+  height: 82px;
+  border-radius: 36px 36px 14px 14px;
+  background: var(--pink);
+}
+
+.book {
+  position: absolute;
+  left: 18px;
+  bottom: 0;
+  width: 114px;
+  height: 58px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #ffffff 0 48%, #e8f3ff 48% 52%, #ffffff 52% 100%);
+  border: 3px solid #264653;
+}
+
+.target-card {
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  padding: 22px;
+}
+
+.target-label {
+  align-self: end;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+#targetWord {
+  align-self: start;
+  font-size: clamp(4.4rem, 9vw, 7.4rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.answer-button {
+  min-height: 98px;
+  padding: 18px;
+  background: #ffffff;
+  border: 3px solid #263c4d;
+  box-shadow: 0 9px 0 #263c4d;
+  font-size: clamp(2rem, 5vw, 4.2rem);
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.answer-button.correct {
+  background: #c8f3dc;
+  border-color: var(--green-dark);
+}
+
+.answer-button.wrong {
+  background: #ffd4d2;
+  border-color: #a83c39;
+}
+
+.answer-button:disabled {
+  cursor: default;
+}
+
+.feedback-row {
+  min-height: 64px;
+}
+
+#feedback {
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  font-weight: 800;
+}
+
+.primary-button,
+.secondary-button {
+  min-height: 56px;
+  padding: 0 20px;
+  font-weight: 900;
+}
+
+.primary-button {
+  background: var(--green);
+  color: white;
+  box-shadow: 0 7px 0 var(--green-dark);
+}
+
+.secondary-button,
+.set-button {
+  width: 100%;
+  background: #ffffff;
+  border: 2px solid var(--line);
+}
+
+.secondary-button {
+  margin-bottom: 14px;
+}
+
+.teacher-panel {
+  border-radius: 8px;
+  padding: 18px;
+  width: 100%;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.set-button {
+  min-height: 50px;
+  font-weight: 850;
+}
+
+.set-button.active {
+  background: var(--green);
+  color: white;
+  border-color: var(--green-dark);
+}
+
+.note {
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.teacher-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px minmax(220px, 0.65fr);
+  gap: 14px 18px;
+  align-items: start;
+}
+
+.teacher-panel h2 {
+  margin-bottom: 0;
+}
+
+.teacher-panel h2:first-child {
+  grid-column: 1;
+}
+
+.teacher-panel .segmented {
+  grid-column: 1;
+  grid-row: 2;
+  margin-bottom: 0;
+}
+
+.teacher-panel h2:nth-of-type(2) {
+  grid-column: 2;
+}
+
+.teacher-panel .secondary-button {
+  grid-column: 2;
+  grid-row: 2;
+  margin-bottom: 0;
+}
+
+.teacher-panel .note {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+.celebrate .target-card {
+  animation: pop 360ms ease;
+}
+
+@keyframes pop {
+  50% {
+    transform: scale(1.025);
+  }
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    width: min(100vw - 20px, 760px);
+    grid-template-columns: 1fr;
+    padding: 10px 0;
+  }
+
+  .challenge-area {
+    grid-template-columns: 1fr;
+  }
+
+  .scene {
+    min-height: 150px;
+  }
+
+  .teacher-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .teacher-panel h2:first-child,
+  .teacher-panel .segmented,
+  .teacher-panel h2:nth-of-type(2),
+  .teacher-panel .secondary-button,
+  .teacher-panel .note {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .top-bar,
+  .feedback-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .progress-row,
+  .answers {
+    grid-template-columns: 1fr;
+  }
+
+  .answer-button {
+    min-height: 88px;
+  }
+}
+
+@media (max-height: 780px) and (min-width: 861px) {
+  .app-shell {
+    padding: 10px 0;
+  }
+
+  .game-board {
+    gap: 12px;
+    padding: 22px 32px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 3vw, 3.05rem);
+  }
+
+  .stat {
+    min-height: 58px;
+    padding: 8px 16px;
+  }
+
+  .stat strong {
+    font-size: 1.55rem;
+  }
+
+  .scene,
+  .target-card {
+    min-height: 160px;
+  }
+
+  #targetWord {
+    font-size: clamp(4rem, 7.8vw, 6.3rem);
+  }
+
+  .answer-button {
+    min-height: 82px;
+    font-size: clamp(2rem, 4vw, 3.35rem);
+  }
+
+  .feedback-row {
+    min-height: 48px;
+  }
+
+  .teacher-panel {
+    padding: 14px 18px;
+  }
+}

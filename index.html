@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sight Word Quest</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-board" aria-label="Sight Word Quest game">
+        <header class="top-bar">
+          <div>
+            <p class="eyebrow">Sight Word Quest</p>
+            <h1>Tap the word that matches the card.</h1>
+          </div>
+          <button class="icon-button" id="soundButton" type="button" aria-label="Read the word aloud" title="Read word aloud">
+            <span aria-hidden="true">Sound</span>
+          </button>
+        </header>
+
+        <section class="progress-row" aria-label="Game progress">
+          <div class="stat">
+            <span class="stat-label">Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Streak</span>
+            <strong id="streak">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Round</span>
+            <strong><span id="round">1</span>/10</strong>
+          </div>
+        </section>
+
+        <section class="challenge-area">
+          <div class="scene" aria-hidden="true">
+            <div class="sun"></div>
+            <div class="path"></div>
+            <div class="reader">
+              <div class="reader-head"></div>
+              <div class="reader-body"></div>
+              <div class="book"></div>
+            </div>
+          </div>
+
+          <div class="target-card">
+            <span class="target-label">Find</span>
+            <p id="targetWord">the</p>
+          </div>
+        </section>
+
+        <section class="answers" id="answers" aria-label="Answer choices"></section>
+
+        <section class="feedback-row" aria-live="polite">
+          <p id="feedback">Choose the word you see on the card.</p>
+          <button class="primary-button" id="nextButton" type="button" hidden>Next word</button>
+        </section>
+      </section>
+
+      <aside class="teacher-panel" aria-label="Teacher controls">
+        <h2>Word Set</h2>
+        <div class="segmented" role="group" aria-label="Choose word set">
+          <button type="button" class="set-button active" data-set="starter">Starter</button>
+          <button type="button" class="set-button" data-set="review">Review</button>
+          <button type="button" class="set-button" data-set="stretch">Stretch</button>
+        </div>
+
+        <h2>Session</h2>
+        <button class="secondary-button" id="restartButton" type="button">Restart game</button>
+        <p class="note">Built for quick reading practice: one clear prompt, four large choices, and immediate feedback.</p>
+      </aside>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
